@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fakhri Maulana | Mechanical Design Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131b2e;
-            --card-border: #1e293b;
+            --bg-color: #07090e;
+            --card-bg: #0f1420;
+            --card-border: #1e2638;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --accent: #38bdf8;
             --accent-hover: #0ea5e9;
+            --success: #22c55e;
         }
 
         * {
@@ -25,28 +27,51 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
-            padding-top: 70px; /* Space for fixed navbar */
             display: flex;
             flex-direction: column;
             align-items: center;
+            overflow-x: hidden;
+
+            background-image: linear-gradient(rgba(7, 9, 14, 0.88), rgba(7, 9, 14, 0.88)), url('./background1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
         }
 
-        /* NAVIGATION BAR */
         nav {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background-color: rgba(11, 15, 25, 0.9);
-            backdrop-filter: blur(10px);
+            background-color: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--card-border);
             display: flex;
-            justify-content: center;
-            padding: 15px 20px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
             z-index: 1000;
+        }
+
+        .nav-logo {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-logo:hover {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
         }
 
         .nav-links {
@@ -67,11 +92,27 @@
             color: var(--accent);
         }
 
-        /* WRAPPER */
+        .nav-resume-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-resume-btn:hover {
+            background: var(--accent);
+            color: #07090e;
+        }
+
         .wrapper {
             width: 100%;
-            max-width: 800px;
-            padding: 0 20px;
+            max-width: 1450px;
+            padding: 120px 30px 60px 30px;
         }
 
         section {
@@ -83,150 +124,508 @@
             border-bottom: none;
         }
 
-        /* TYPOGRAPHY */
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 10px;
+        #home {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 480px;
         }
 
-        .subtitle {
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            max-width: 680px;
+            z-index: 2;
+        }
+
+        .hero-greeting {
             font-size: 1.2rem;
-            color: var(--accent);
             font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
             margin-bottom: 15px;
+        }
+
+        .hero-rotating-container {
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .rotating-word {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.1;
+            display: inline-block;
+            transform: translateX(0);
+            opacity: 1;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+            letter-spacing: -0.03em;
+        }
+
+        .rotating-word.slide-out {
+            transform: translateX(-40px);
+            opacity: 0;
+        }
+
+        .rotating-word.slide-in-right {
+            transform: translateX(40px);
+            opacity: 0;
+            transition: none;
+        }
+
+        .hero-subtitle-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 25px;
         }
 
         .bio {
             color: var(--text-muted);
-            font-size: 1rem;
-            max-width: 650px;
+            font-size: 1.05rem;
+            max-width: 750px;
         }
 
+        .orbit-container {
+            position: absolute;
+            top: 50%;
+            right: -60px;
+            transform: translateY(-50%);
+            width: 520px;
+            height: 540px;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        .orbit-path {
+            position: absolute;
+            top: 50%;
+            left: 320px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border-style: dashed;
+            border-color: rgba(56, 189, 248, 0.25);
+            pointer-events: none;
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .orbit-1 {
+            width: 300px;
+            height: 300px;
+            border-width: 1.5px;
+        }
+
+        .orbit-2 {
+            width: 460px;
+            height: 460px;
+            border-width: 1.5px;
+        }
+
+        .software-icon {
+            position: absolute;
+            top: 50%;
+            left: 320px;
+            width: 52px;
+            height: 52px;
+            margin-top: -26px;
+            margin-left: -26px;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            overflow: visible;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+            transition: filter 0.2s ease;
+        }
+
+        .software-icon:hover {
+            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.85));
+            z-index: 20;
+        }
+
+        .software-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        @keyframes offsetHalfOrbit1 {
+            0%   { transform: translate(0px, 150px); opacity: 0; }
+            15%  { transform: translate(-68.1px, 133.7px); opacity: 1; }
+            35%  { transform: translate(-133.7px, 68.1px); opacity: 1; }
+            50%  { transform: translate(-150px, 0px); opacity: 1; }
+            65%  { transform: translate(-133.7px, -68.1px); opacity: 1; }
+            85%  { transform: translate(-68.1px, -133.7px); opacity: 1; }
+            100% { transform: translate(0px, -150px); opacity: 0; }
+        }
+
+        @keyframes offsetHalfOrbit2 {
+            0%   { transform: translate(0px, 230px); opacity: 0; }
+            15%  { transform: translate(-104.4px, 204.9px); opacity: 1; }
+            35%  { transform: translate(-204.9px, 104.4px); opacity: 1; }
+            50%  { transform: translate(-230px, 0px); opacity: 1; }
+            65%  { transform: translate(-204.9px, -104.4px); opacity: 1; }
+            85%  { transform: translate(-104.4px, -204.9px); opacity: 1; }
+            100% { transform: translate(0px, -230px); opacity: 0; }
+        }
+
+        .anim-orbit-1 {
+            animation-name: offsetHalfOrbit1;
+            animation-duration: 12s;
+        }
+        .inner-1 { animation-delay: 0s; }
+        .inner-2 { animation-delay: -3s; }
+        .inner-3 { animation-delay: -6s; }
+        .inner-4 { animation-delay: -9s; }
+
+        .anim-orbit-2 {
+            animation-name: offsetHalfOrbit2;
+            animation-duration: 15s;
+        }
+        .outer-1 { animation-delay: 0s; }
+        .outer-2 { animation-delay: -3s; }
+        .outer-3 { animation-delay: -6s; }
+        .outer-4 { animation-delay: -9s; }
+        .outer-5 { animation-delay: -12s; }
+
         h2 {
-            font-size: 1.5rem;
+            font-size: 1.7rem;
             font-weight: 600;
             margin-bottom: 25px;
             color: var(--text-main);
         }
 
-        /* SKILLS */
         .skills-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
         }
 
         .skill-tag {
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
             color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
             font-size: 0.9rem;
             font-weight: 500;
         }
 
-        /* PROJECTS */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        .project-card {
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 560px;
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 24px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
-        .project-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent);
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
         }
 
-        .project-title {
-            font-size: 1.15rem;
-            font-weight: 600;
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .carousel-slide.exit-left {
+            opacity: 0;
+            transform: translateX(-100%);
+            z-index: 1;
+        }
+
+        .carousel-caption {
+            background: linear-gradient(to top, rgba(7,9,14,0.95), rgba(7,9,14,0.7), rgba(7,9,14,0));
+            padding: 45px 35px 35px 35px;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .carousel-slide:hover .carousel-caption {
+            background: linear-gradient(to top, rgba(7,9,14,0.98), rgba(7,9,14,0.88), rgba(7,9,14,0.3));
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.6rem;
+            color: var(--text-main);
             margin-bottom: 8px;
         }
 
-        .project-desc {
+        .carousel-caption p {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 15px;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
         }
 
-        /* BUTTONS */
+        .click-hint {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 20, 32, 0.75);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 14px 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: var(--accent);
+            color: #07090e;
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
         .btn {
             display: inline-block;
             background: var(--accent);
-            color: #0b0f19;
-            padding: 10px 18px;
-            border-radius: 6px;
+            color: #07090e;
+            padding: 12px 24px;
+            border-radius: 8px;
             font-weight: 600;
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             border: none;
             cursor: pointer;
             transition: background 0.2s ease;
+            text-align: center;
         }
 
         .btn:hover {
             background: var(--accent-hover);
         }
 
-        /* CREDENTIALS LIST */
-        .credential-item {
-            margin-bottom: 20px;
-        }
-        .credential-item h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-        .credential-item p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+        .experience-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        /* MODAL POP-UP WINDOW */
+        .experience-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 30px;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+
+        .experience-card:hover {
+            border-color: var(--accent);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .exp-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .exp-date {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .exp-list {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        /* FULL-SCREEN 1:1 PROJECT VIEWER MODAL */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-color);
             justify-content: center;
-            align-items: center;
+            align-items: stretch;
             z-index: 2000;
-            padding: 20px;
+            padding: 0;
         }
 
         .modal-content {
             background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            max-width: 550px;
-            width: 100%;
-            padding: 30px;
+            border: none;
+            border-radius: 0;
+            max-width: none;
+            width: 100vw;
+            height: 100vh;
+            max-height: none;
+            overflow-y: auto;
+            padding: 36px 56px;
             position: relative;
-            box-shadow: 0 20px 25px rgba(0,0,0,0.5);
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-edge-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 76px;
+            background: rgba(15, 20, 32, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2010;
+            transition: background 0.2s, color 0.2s, border-color 0.2s, width 0.2s;
+            backdrop-filter: blur(6px);
+        }
+
+        .project-edge-nav:hover {
+            width: 32px;
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .project-edge-prev {
+            left: 0;
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .project-edge-next {
+            right: 0;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+            flex: 1;
+            min-height: 0;
+            margin-bottom: 24px;
+            padding-right: 36px;
+        }
+
+        .modal-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 12px 0;
+        }
+
+        .viewer-stage {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            border-radius: 14px;
+            background: radial-gradient(circle at top, #182238, #090c14 75%);
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            --poster-color: transparent;
+        }
+
+        .viewer-hint {
+            position: absolute;
+            bottom: 12px;
+            left: 14px;
+            background: rgba(7, 9, 14, 0.78);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            pointer-events: none;
         }
 
         .close-btn {
             position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.5rem;
+            top: 20px;
+            right: 44px;
+            font-size: 2rem;
+            line-height: 1;
             color: var(--text-muted);
             cursor: pointer;
             background: none;
             border: none;
+            z-index: 10;
         }
 
         .close-btn:hover {
@@ -234,33 +633,108 @@
         }
 
         .modal-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 10px;
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
             color: var(--accent);
         }
 
         .modal-text {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 1rem;
+            line-height: 1.7;
             margin-bottom: 20px;
-            line-height: 1.6;
         }
 
-        /* CONTACT */
-        .contact-links {
+        .modal-tags {
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
         }
 
-        .contact-link {
+        .tech-badge {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
             color: var(--accent);
-            text-decoration: none;
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 0.82rem;
             font-weight: 500;
         }
 
-        .contact-link:hover {
-            text-decoration: underline;
+        .modal-footer-btn {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--card-border);
+            padding-top: 18px;
+        }
+
+        #contact {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #contact h2 {
+            text-align: center;
+        }
+
+        #contact .bio {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .contact-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .copy-btn {
+            background: var(--card-border);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+            color: #07090e;
+            border-color: var(--success);
         }
 
         footer {
@@ -269,87 +743,240 @@
             font-size: 0.85rem;
             padding: 40px 0;
         }
+
+        @media (max-width: 1024px) {
+            #home {
+                flex-direction: column;
+                align-items: flex-start;
+                min-height: auto;
+            }
+            .orbit-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                align-self: center;
+                width: 440px;
+                height: 460px;
+                margin-top: 20px;
+            }
+            .orbit-path,
+            .software-icon {
+                left: 260px;
+            }
+            .modal-content {
+                padding: 28px 34px;
+            }
+            .modal-grid {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding-right: 0;
+                gap: 24px;
+            }
+            .viewer-stage,
+            model-viewer {
+                min-height: 340px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+            .nav-logo {
+                display: none;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .wrapper {
+                padding: 100px 20px 40px 20px;
+            }
+            .rotating-word {
+                font-size: 2.5rem;
+            }
+            .orbit-container {
+                width: 340px;
+                height: 420px;
+            }
+            .orbit-path,
+            .software-icon {
+                left: 220px;
+            }
+            .carousel-container {
+                height: 380px;
+            }
+            .modal-content {
+                padding: 24px 30px;
+            }
+            .close-btn {
+                right: 32px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#credentials">Credentials</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <a href="#home" class="nav-logo">Fakhri Maulana</a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="./resume.pdf" download class="nav-resume-btn" target="_blank">Download CV</a>
+        </div>
     </nav>
 
     <div class="wrapper">
 
-        <!-- 1. HOME SECTION -->
         <section id="home">
-            <h1>Fakhri Maulana</h1>
-            <div class="subtitle">Mechanical Design & Automation Engineer</div>
-            <p class="bio">Building high-performance Special Purpose Machines, precision automation equipment, and robust mechanical systems from first-principles.</p>
+            <div class="hero-content">
+                <div class="hero-greeting">Hi I'm Fakhri</div>
+                <div class="hero-title">Mechanical Engineer</div>
+                <div class="hero-rotating-container">
+                    <span id="animated-text" class="rotating-word">3D CAD Design</span>
+                </div>
+                <div class="hero-subtitle-desc">Mechanical Design & Automation Engineer</div>
+                <p class="bio">Building high-performance Special Purpose Machines, precision automation equipment, and robust mechanical systems from first-principles.</p>
+            </div>
+
+            <div class="orbit-container">
+                <div class="orbit-path orbit-1"></div>
+                <div class="orbit-path orbit-2"></div>
+
+                <div class="software-icon anim-orbit-1 inner-1" title="SolidWorks">
+                    <img src="./icon/solidworks.png" alt="SolidWorks">
+                </div>
+                <div class="software-icon anim-orbit-1 inner-2" title="CATIA">
+                    <img src="./icon/catia.png" alt="CATIA">
+                </div>
+                <div class="software-icon anim-orbit-1 inner-3" title="FreeCAD">
+                    <img src="./icon/freecad.png" alt="FreeCAD">
+                </div>
+                <div class="software-icon anim-orbit-1 inner-4" title="Fusion 360">
+                    <img src="./icon/fusion.png" alt="Fusion 360">
+                </div>
+
+                <div class="software-icon anim-orbit-2 outer-1" title="Siemens NX">
+                    <img src="./icon/nx.png" alt="Siemens NX">
+                </div>
+                <div class="software-icon anim-orbit-2 outer-2" title="Ansys">
+                    <img src="./icon/ansys.png" alt="Ansys">
+                </div>
+                <div class="software-icon anim-orbit-2 outer-3" title="AutoCAD">
+                    <img src="./icon/autocad.png" alt="AutoCAD">
+                </div>
+                <div class="software-icon anim-orbit-2 outer-4" title="MATLAB">
+                    <img src="./icon/matlab.png" alt="MATLAB">
+                </div>
+                <div class="software-icon anim-orbit-2 outer-5" title="Python">
+                    <img src="./icon/python.png" alt="Python">
+                </div>
+            </div>
         </section>
 
-        <!-- 2. ABOUT SECTION -->
         <section id="about">
             <h2>About Me</h2>
-            <p class="bio" style="margin-bottom: 20px;">I am a mechanical design engineer specializing in industrial automation, pneumatic systems, electric actuators, and computer vision integration. I enjoy taking mechanical systems from conceptual 3D CAD modeling through Finite Element Analysis (FEA) down to hands-on assembly and commissioning.</p>
+            <p class="bio" style="margin-bottom: 25px;">I am a mechanical design engineer specializing in industrial automation, pneumatic systems, electric actuators, and computer vision integration. I enjoy taking mechanical systems from conceptual 3D CAD modeling through Finite Element Analysis (FEA) down to hands-on assembly and commissioning.</p>
             <div class="skills-grid">
-                <div class="skill-tag">SolidWorks</div>
+                <div class="skill-tag">SolidWorks / CAD</div>
                 <div class="skill-tag">Industrial Automation</div>
                 <div class="skill-tag">Special Purpose Machines</div>
-                <div class="skill-tag">Pneumatics</div>
+                <div class="skill-tag">Pneumatics & Hydraulics</div>
                 <div class="skill-tag">FEA Simulation</div>
                 <div class="skill-tag">Python & OpenCV</div>
             </div>
         </section>
 
-        <!-- 3. PROJECTS SECTION -->
         <section id="projects">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-title">Automated Inspection & Labeling SPM</div>
-                    <div class="project-desc">Custom automated equipment integrated with multi-camera computer vision inspection systems for high-speed manufacturing lines.</div>
-                    <button class="btn" onclick="openModal('modal1')">View Details & 3D Model</button>
+            <h2>Featured Projects</h2>
+
+            <div class="carousel-container">
+                <div class="carousel-slide active" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(7,9,14,0.9)), url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80');" onclick="openModal('modal1')">
+                    <div class="carousel-caption">
+                        <h3>Automated Inspection & Labeling SPM</h3>
+                        <p>High-throughput machine assembly with multi-camera vision integration.</p>
+                        <span class="click-hint">Click to open full-screen 3D viewer &rarr;</span>
+                    </div>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-title">3-RRS Parallel Robot Platform</div>
-                    <div class="project-desc">Ball-balancing mechanical platform driven by positional servos, controlled via Raspberry Pi and real-time vision tracking.</div>
-                    <button class="btn" onclick="openModal('modal2')">View Details & 3D Model</button>
+                <div class="carousel-slide" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(7,9,14,0.9)), url('https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80');" onclick="openModal('modal2')">
+                    <div class="carousel-caption">
+                        <h3>3-RRS Parallel Robot Platform</h3>
+                        <p>Kinematic ball-balancing mechanism driven by positional servos and OpenCV.</p>
+                        <span class="click-hint">Click to open full-screen 3D viewer &rarr;</span>
+                    </div>
+                </div>
+
+                <div class="carousel-slide" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(7,9,14,0.9)), url('https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1200&q=80');" onclick="openModal('modal3')">
+                    <div class="carousel-caption">
+                        <h3>Custom Sim Rig Pedal Assembly</h3>
+                        <p>Load-cell sensor integration with adjustable elastomer damping profiles.</p>
+                        <span class="click-hint">Click to open full-screen 3D viewer &rarr;</span>
+                    </div>
+                </div>
+
+                <button class="carousel-btn prev-btn" onclick="event.stopPropagation(); moveSlide(-1)">&#10094;</button>
+                <button class="carousel-btn next-btn" onclick="event.stopPropagation(); moveSlide(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience & Credentials</h2>
+            <div class="experience-timeline">
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Design & Vision Engineer</div>
+                            <div class="exp-company">PT. Robotec Ergo Solution</div>
+                        </div>
+                        <div class="exp-date">Jan 2025 - Jan 2026</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Developed custom Special Purpose Machines (SPMs) and automated manufacturing assembly lines from concept to commissioning.</li>
+                        <li>Trained vision AI models and implemented automated multi-camera inspection systems for quality control.</li>
+                        <li>Designed pneumatic actuation systems, structural framing, and moving conveyor sub-assemblies.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Bachelor of Engineering (B.E.) in Mechanical Engineering</div>
+                            <div class="exp-company">Institut Teknologi Bandung (ITB)</div>
+                        </div>
+                        <div class="exp-date">Graduated</div>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Focused on mechanical design principles, machine dynamics, kinematics, and industrial automation.</li>
+                        <li>Conducted rigorous Finite Element Analysis (FEA) and structural simulations for engineering prototypes.</li>
+                    </ul>
                 </div>
 
             </div>
         </section>
 
-        <!-- 4. CREDENTIALS SECTION -->
-        <section id="credentials">
-            <h2>Credentials & Experience</h2>
-            <div class="credential-item">
-                <h3>Design & Vision Engineer — PT. Robotec Ergo Solution</h3>
-                <p>Developed custom SPM equipment, trained vision AI models, and implemented automated multi-camera inspection systems.</p>
-            </div>
-            <div class="credential-item" style="margin-top: 25px;">
-                <h3>Bachelor of Engineering (B.E.) in Mechanical Engineering</h3>
-                <p>Institut Teknologi Bandung (ITB) — Focused on mechanical design, dynamics, and automation.</p>
-            </div>
-        </section>
-
-        <!-- 5. CONTACT SECTION -->
         <section id="contact">
             <h2>Contact</h2>
-            <p class="bio" style="margin-bottom: 20px;">Interested in discussing mechanical engineering design work or automation projects? Get in touch below:</p>
-            <div class="contact-links">
-                <a href="mailto:your_email@example.com" class="contact-link">Email Me</a>
-                <a href="https://linkedin.com" target="_blank" class="contact-link">LinkedIn</a>
-                <a href="https://github.com" target="_blank" class="link">GitHub</a>
+            <p class="bio" style="margin-bottom: 25px;">Interested in discussing mechanical engineering design work, automation projects, or potential opportunities? Get in touch below:</p>
+
+            <div class="contact-box">
+                <p class="bio">Reach out directly via email or connect on professional platforms:</p>
+                <div class="contact-actions">
+                    <button class="copy-btn" id="copyEmailBtn" onclick="copyEmail()">
+                        <span id="copyIcon">📋</span> <span id="copyText">Copy Email Address</span>
+                    </button>
+                    <a href="https://www.linkedin.com/in/fakhriimaulanaa/" target="_blank" rel="noopener noreferrer" class="btn" style="background: transparent; border: 1px solid var(--accent); color: var(--accent);">LinkedIn Profile</a>
+                    <a href="https://github.com/penamapena" target="_blank" rel="noopener noreferrer" class="btn" style="background: transparent; border: 1px solid var(--accent); color: var(--accent);">GitHub Profile</a>
+                </div>
             </div>
         </section>
 
@@ -359,47 +986,267 @@
 
     </div>
 
-    <!-- MODAL POPUP 1 -->
-    <div id="modal1" class="modal">
+    <!-- FULL-SCREEN 1:1 PROJECT VIEWER 1 -->
+    <div id="modal1" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal1-title">
+        <button type="button" class="project-edge-nav project-edge-prev" onclick="cycleProjectModal(-1)" aria-label="Previous project" title="Previous project">&#10094;</button>
+        <button type="button" class="project-edge-nav project-edge-next" onclick="cycleProjectModal(1)" aria-label="Next project" title="Next project">&#10095;</button>
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('modal1')">&times;</button>
-            <div class="modal-title">Automated Inspection & Labeling SPM</div>
-            <div class="modal-text">
-                <strong>Overview:</strong> A high-throughput industrial machine designed to inspect component defects and apply labels dynamically on a moving conveyor.<br><br>
-                <strong>Engineering Scope:</strong> Designed pneumatic clamping mechanisms, structural framing using extruded aluminum profiles, and calculated motor torque requirements. Integrated OpenCV cameras for real-time quality pass/fail decisions.
+            <button type="button" class="close-btn" onclick="closeModal('modal1', true)" aria-label="Close and return to featured projects">&times;</button>
+
+            <div class="modal-grid">
+                <div class="modal-details">
+                    <div id="modal1-title" class="modal-title">Automated Inspection & Labeling SPM</div>
+                    <div class="modal-text">
+                        <strong>Overview:</strong> A high-throughput industrial machine designed to inspect component defects and apply labels dynamically on a moving conveyor.<br><br>
+                        <strong>Engineering Scope:</strong> Designed pneumatic clamping mechanisms, structural framing using extruded aluminum profiles, and calculated motor torque requirements. Integrated OpenCV cameras for real-time quality pass/fail decisions.
+                    </div>
+                    <div class="modal-tags">
+                        <span class="tech-badge">SolidWorks</span>
+                        <span class="tech-badge">Pneumatics</span>
+                        <span class="tech-badge">OpenCV / Python</span>
+                        <span class="tech-badge">FEA Analysis</span>
+                    </div>
+                </div>
+                <div class="viewer-stage">
+                    <model-viewer
+                        src="./spm_labeling.glb"
+                        alt="3D model of Automated Inspection and Labeling SPM"
+                        loading="eager"
+                        reveal="auto"
+                        camera-controls
+                        auto-rotate
+                        min-camera-orbit="auto 0deg auto"
+                        max-camera-orbit="auto 180deg auto"
+                        shadow-intensity="1.5"
+                        shadow-softness="0.8"
+                        exposure="0.75"
+                        tone-mapping="aces"
+                        environment-image="legacy">
+                    </model-viewer>
+                    <div class="viewer-hint">Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan &bull; Esc for Projects</div>
+                </div>
             </div>
-            <!-- Change href to your actual Sketchfab, Onshape, or CAD viewer link -->
-            <a href="https://sketchfab.com" target="_blank" class="btn">View 3D Model in Browser</a>
+
+            <div class="modal-footer-btn">
+                <a href="./spm_labeling.glb" download class="btn">Download .GLB Model</a>
+            </div>
         </div>
     </div>
 
-    <!-- MODAL POPUP 2 -->
-    <div id="modal2" class="modal">
+    <!-- FULL-SCREEN 1:1 PROJECT VIEWER 2 -->
+    <div id="modal2" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal2-title">
+        <button type="button" class="project-edge-nav project-edge-prev" onclick="cycleProjectModal(-1)" aria-label="Previous project" title="Previous project">&#10094;</button>
+        <button type="button" class="project-edge-nav project-edge-next" onclick="cycleProjectModal(1)" aria-label="Next project" title="Next project">&#10095;</button>
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('modal2')">&times;</button>
-            <div class="modal-title">3-RRS Parallel Robot Platform</div>
-            <div class="modal-text">
-                <strong>Overview:</strong> A 3-DOF parallel kinematic mechanism engineered to balance a rolling ball in real-time across a tilting plate.<br><br>
-                <strong>Engineering Scope:</strong> Custom designed linkages and ball joints in SolidWorks, performed kinematic analysis, and interfaced MG995 servos with a PCA9685 driver board and Raspberry Pi.
+            <button type="button" class="close-btn" onclick="closeModal('modal2', true)" aria-label="Close and return to featured projects">&times;</button>
+
+            <div class="modal-grid">
+                <div class="modal-details">
+                    <div id="modal2-title" class="modal-title">3-RRS Parallel Robot Platform</div>
+                    <div class="modal-text">
+                        <strong>Overview:</strong> A 3-DOF parallel kinematic mechanism engineered to balance a rolling ball in real-time across a tilting plate.<br><br>
+                        <strong>Engineering Scope:</strong> Custom designed linkages and ball joints in SolidWorks, performed kinematic analysis, and interfaced MG995 servos with a PCA9685 driver board and Raspberry Pi.
+                    </div>
+                    <div class="modal-tags">
+                        <span class="tech-badge">SolidWorks CAD</span>
+                        <span class="tech-badge">Kinematic Synthesis</span>
+                        <span class="tech-badge">Raspberry Pi</span>
+                        <span class="tech-badge">PID Control</span>
+                    </div>
+                </div>
+                <div class="viewer-stage">
+                    <model-viewer
+                        src="./robot_3rrs.glb"
+                        alt="3D model of 3-RRS Parallel Robot Platform"
+                        loading="eager"
+                        reveal="auto"
+                        camera-controls
+                        auto-rotate
+                        min-camera-orbit="auto 0deg auto"
+                        max-camera-orbit="auto 180deg auto"
+                        shadow-intensity="1.5"
+                        shadow-softness="0.8"
+                        exposure="0.75"
+                        tone-mapping="aces"
+                        environment-image="legacy">
+                    </model-viewer>
+                    <div class="viewer-hint">Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan &bull; Esc for Projects</div>
+                </div>
             </div>
-            <!-- Change href to your actual 3D model link -->
-            <a href="https://github.com" target="_blank" class="btn">View 3D Model / CAD Files</a>
+
+            <div class="modal-footer-btn">
+                <a href="./robot_3rrs.glb" download class="btn">Download .GLB Model</a>
+            </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT FOR POPUP MODALS -->
+    <!-- FULL-SCREEN 1:1 PROJECT VIEWER 3 -->
+    <div id="modal3" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal3-title">
+        <button type="button" class="project-edge-nav project-edge-prev" onclick="cycleProjectModal(-1)" aria-label="Previous project" title="Previous project">&#10094;</button>
+        <button type="button" class="project-edge-nav project-edge-next" onclick="cycleProjectModal(1)" aria-label="Next project" title="Next project">&#10095;</button>
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeModal('modal3', true)" aria-label="Close and return to featured projects">&times;</button>
+
+            <div class="modal-grid">
+                <div class="modal-details">
+                    <div id="modal3-title" class="modal-title">Custom Sim Rig Pedal Assembly</div>
+                    <div class="modal-text">
+                        <strong>Overview:</strong> High-precision racing simulator pedal assembly featuring custom load-cell feedback and interchangeable elastomer damping profiles.<br><br>
+                        <strong>Engineering Scope:</strong> FEA optimization for structural rigidity under 100kg braking force loads, CNC-machined pivot arms, and custom potentiometer/load sensor integration.
+                    </div>
+                    <div class="modal-tags">
+                        <span class="tech-badge">Autodesk Inventor</span>
+                        <span class="tech-badge">FEA Stress Simulation</span>
+                        <span class="tech-badge">Load Cell Sensors</span>
+                        <span class="tech-badge">Prototyping</span>
+                    </div>
+                </div>
+                <div class="viewer-stage">
+                    <model-viewer
+                        src="./sim_pedals.glb"
+                        alt="3D model of Custom Sim Rig Pedal Assembly"
+                        loading="eager"
+                        reveal="auto"
+                        camera-controls
+                        auto-rotate
+                        min-camera-orbit="auto 0deg auto"
+                        max-camera-orbit="auto 180deg auto"
+                        shadow-intensity="1.5"
+                        shadow-softness="0.8"
+                        exposure="0.75"
+                        tone-mapping="aces"
+                        environment-image="legacy">
+                    </model-viewer>
+                    <div class="viewer-hint">Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan &bull; Esc for Projects</div>
+                </div>
+            </div>
+
+            <div class="modal-footer-btn">
+                <a href="./sim_pedals.glb" download class="btn">Download .GLB Model</a>
+            </div>
+        </div>
+    </div>
+
     <script>
+        const words = ["3D CAD Design", "Simulation", "Analysis", "Automation"];
+        let wordIndex = 0;
+        const textElement = document.getElementById("animated-text");
+
+        function changeWord() {
+            textElement.classList.add("slide-out");
+
+            setTimeout(() => {
+                wordIndex = (wordIndex + 1) % words.length;
+                textElement.textContent = words[wordIndex];
+                textElement.classList.remove("slide-out");
+                textElement.classList.add("slide-in-right");
+
+                setTimeout(() => {
+                    textElement.classList.remove("slide-in-right");
+                }, 50);
+
+            }, 400);
+        }
+        setInterval(changeWord, 3000);
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        function moveSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add('exit-left');
+
+            let previousSlide = currentSlide;
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+
+            setTimeout(() => {
+                slides[previousSlide].classList.remove('exit-left');
+            }, 600);
+
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => {
+            moveSlide(1);
+        }, 6000);
+
+        const projectModalIds = ['modal1', 'modal2', 'modal3'];
+        let activeProjectModalId = null;
+
         function openModal(modalId) {
-            document.getElementById(modalId).style.display = 'flex';
-        }
-        function closeModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
-        // Close modal if user clicks outside the box
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
+            document.querySelectorAll('.modal').forEach((m) => {
+                m.style.display = 'none';
+            });
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.style.display = 'flex';
+            activeProjectModalId = modalId;
+            document.body.style.overflow = 'hidden';
+            const viewer = modal.querySelector('model-viewer');
+            if (viewer) {
+                viewer.dismissPoster();
             }
+        }
+
+        function closeModal(modalId, goToProjects = false) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.style.display = 'none';
+            if (activeProjectModalId === modalId) {
+                activeProjectModalId = null;
+            }
+            document.body.style.overflow = '';
+            if (goToProjects) {
+                const projectsEl = document.getElementById('projects');
+                if (projectsEl) {
+                    projectsEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        function cycleProjectModal(direction) {
+            const currentId = activeProjectModalId || Array.from(document.querySelectorAll('.modal')).find(
+                (m) => getComputedStyle(m).display !== 'none'
+            )?.id;
+            const currentIndex = projectModalIds.indexOf(currentId);
+            const baseIndex = currentIndex === -1 ? 0 : currentIndex;
+            const nextIndex = (baseIndex + direction + projectModalIds.length) % projectModalIds.length;
+            openModal(projectModalIds[nextIndex]);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach((modal) => {
+                    if (getComputedStyle(modal).display !== 'none') {
+                        closeModal(modal.id, true);
+                    }
+                });
+            }
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal(event.target.id, true);
+            }
+        });
+
+        function copyEmail() {
+            const email = "fakhrii.maulanaa@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const btn = document.getElementById("copyEmailBtn");
+                const text = document.getElementById("copyText");
+                const icon = document.getElementById("copyIcon");
+
+                btn.classList.add("copied");
+                text.textContent = "Email Copied!";
+                icon.textContent = "✓";
+
+                setTimeout(() => {
+                    btn.classList.remove("copied");
+                    text.textContent = "Copy Email Address";
+                    icon.textContent = "📋";
+                }, 3000);
+            });
         }
     </script>
 
