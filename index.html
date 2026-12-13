@@ -357,8 +357,6 @@
 
     .social-icons a.linkedin:hover { background-color: #007bb6; }
     .social-icons a.github:hover { background-color: #24292e; }
-    .social-icons a.twitter:hover { background-color: #00aced; }
-    .social-icons a.telegram:hover { background-color: #0088cc; }
     .social-icons a.instagram:hover { background-color: #e1306c; }
 
     /* Hero Avatar Image */
@@ -393,11 +391,21 @@
       border-radius: 50%;
       background: #141b38;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+    }
+
+    .home .image .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center center;
+      transform-origin: center center;
+      transform: translate(-1.8%, -1%) scale(1.12);
+      display: block;
     }
 
     /* ================= ABOUT SECTION ================= */
@@ -1523,9 +1531,7 @@
         <ul class="social-icons">
           <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/fakhriimaulanaa" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a></li>
           <li><a class="github" aria-label="GitHub" href="https://github.com/penamapena" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></li>
-          <li><a class="twitter" aria-label="Twitter" href="https://twitter.com" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a></li>
-          <li><a class="telegram" aria-label="Telegram" href="https://t.me" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i></a></li>
-          <li><a class="instagram" aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a></li>
+          <li><a class="instagram" aria-label="Instagram" href="https://www.instagram.com/pastimeposted/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a></li>
         </ul>
       </div>
     </div>
@@ -1533,30 +1539,7 @@
     <div class="image">
       <div class="avatar-card" id="tilt-avatar">
         <div class="avatar-inner">
-          <!-- Custom SVG Mechanical Engineer Avatar -->
-          <svg viewBox="0 0 240 240" width="290" height="290" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="120" cy="120" r="110" fill="#1e293b" />
-            <!-- Shoulders -->
-            <path d="M55 215 C55 170, 185 170, 185 215 Z" fill="#2506ad" />
-            <!-- Neck -->
-            <rect x="105" y="140" width="30" height="35" rx="10" fill="#f1c27d" />
-            <!-- Head -->
-            <circle cx="120" cy="105" r="46" fill="#f1c27d" />
-            <!-- Hair -->
-            <path d="M74 102 C72 60, 168 60, 166 102 C160 80, 140 76, 120 76 C95 76, 80 82, 74 102 Z" fill="#0f172a" />
-            <!-- Glasses -->
-            <rect x="86" y="96" width="28" height="20" rx="5" fill="none" stroke="#ffd900" stroke-width="3.5" />
-            <rect x="126" y="96" width="28" height="20" rx="5" fill="none" stroke="#ffd900" stroke-width="3.5" />
-            <line x1="114" y1="105" x2="126" y2="105" stroke="#ffd900" stroke-width="3.5" />
-            <!-- Eyes -->
-            <circle cx="100" cy="106" r="3.5" fill="#0f172a" />
-            <circle cx="140" cy="106" r="3.5" fill="#0f172a" />
-            <!-- Smile -->
-            <path d="M107 126 Q120 137 133 126" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Laptop -->
-            <rect x="75" y="182" width="90" height="45" rx="6" fill="#e2e8f0" />
-            <circle cx="120" cy="204" r="7" fill="#ff7b00" />
-          </svg>
+          <img src="Picture%20Home.png" alt="Fakhri Maulana" />
         </div>
       </div>
     </div>
@@ -1622,7 +1605,7 @@
     <h2 class="heading"><i class="fas fa-project-diagram"></i> Projects <span>Made</span></h2>
 
     <div class="filter-tabs">
-      <button class="filter-btn active" data-filter="all">All Projects (12)</button>
+      <button class="filter-btn active" data-filter="all">All Projects (13)</button>
       <button class="filter-btn" data-filter="automation">Automation & SPM</button>
       <button class="filter-btn" data-filter="jigs">Jigs & Material Handling</button>
       <button class="filter-btn" data-filter="robotics">Robotics & Vision</button>
@@ -1946,7 +1929,7 @@
             "Modular frame and maintenance-friendly access layout"
           ]
         },
-	{
+        {
           title: "Jig EGR Setting",
           category: "jigs",
           categoryLabel: "Jigs & Fixtures",
@@ -1972,7 +1955,7 @@
             "Engineered for continuous duty with low-maintenance wear parts"
           ]
         },
-	{
+        {
           title: "Arm Robot Handling with Tool Changing",
           category: "robotics",
           categoryLabel: "Robotics & Handling",
