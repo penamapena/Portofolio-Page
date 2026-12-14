@@ -1003,10 +1003,13 @@
       background: rgba(9, 13, 30, 0.86);
       backdrop-filter: blur(4px);
       z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
 
     .glb-loading.visible {
       display: flex;
+      pointer-events: auto;
     }
 
     .glb-spinner {
@@ -1597,7 +1600,7 @@
     <div class="image">
       <div class="avatar-card" id="tilt-avatar">
         <div class="avatar-inner">
-          <img src="Picture%20Home.jpg" alt="Fakhri Maulana" />
+          <img src="./Picture%20Home.png" alt="Fakhri Maulana" />
         </div>
       </div>
     </div>
@@ -2216,6 +2219,8 @@
     const glbFallbackMsg = document.getElementById("glb-fallback-msg");
     const resetCamBtn = document.getElementById("reset-cam-btn");
 
+    let glbHideTimer = null;
+
     function setGlbLoadingState(isLoading, percent = 0) {
       if (!glbLoading) return;
       const clamped = Math.max(0, Math.min(100, Math.round(percent)));
@@ -2228,6 +2233,12 @@
       }
     }
 
+    function hideGlbLoading() {
+      clearTimeout(glbHideTimer);
+      glbHideTimer = null;
+      setGlbLoadingState(false, 100);
+    }
+
     function getGlbPath(proj) {
       const fileName = proj.glbFile || `${proj.title}.glb`;
       return `3D/${encodeURIComponent(fileName)}`;
@@ -2236,6 +2247,9 @@
     function openProjectModal(index) {
       const proj = PORTFOLIO_DATA.projects[index];
       if (!proj) return;
+
+      clearTimeout(glbHideTimer);
+      glbHideTimer = null;
 
       modalTitle.textContent = proj.title;
       modalCategory.textContent = proj.categoryLabel;
@@ -2260,6 +2274,8 @@
     }
 
     function closeProjectModal() {
+      clearTimeout(glbHideTimer);
+      glbHideTimer = null;
       modalBackdrop.classList.remove("open");
       document.body.style.overflow = "";
       setGlbLoadingState(false, 0);
@@ -2267,14 +2283,29 @@
     }
 
     modelViewer.addEventListener("progress", (e) => {
-      const pct = (e.detail && typeof e.detail.totalProgress === "number")
-        ? e.detail.totalProgress * 100
+      if (!modelViewer.getAttribute("src")) return;
+      const raw = (e.detail && typeof e.detail.totalProgress === "number")
+        ? e.detail.totalProgress
         : 0;
+      const pct = raw * 100;
       setGlbLoadingState(true, pct);
+
+      if (raw >= 0.999) {
+        clearTimeout(glbHideTimer);
+        glbHideTimer = setTimeout(hideGlbLoading, 150);
+      }
+    });
+
+    modelViewer.addEventListener("model-visibility", (e) => {
+      if (e.detail && e.detail.visible) {
+        hideGlbLoading();
+      }
     });
 
     modelViewer.addEventListener("error", () => {
       if (!modelViewer.getAttribute("src")) return;
+      clearTimeout(glbHideTimer);
+      glbHideTimer = null;
       setGlbLoadingState(false, 0);
       const currentTitle = modalTitle.textContent;
       glbFallbackMsg.innerHTML = `Could not load <code>3D/${currentTitle}.glb</code>. Verify the <code>3D</code> folder and exact <code>.glb</code> filename exist in your repository and serve over HTTP/GitHub Pages.`;
@@ -2282,7 +2313,8 @@
     });
 
     modelViewer.addEventListener("load", () => {
-      setGlbLoadingState(false, 100);
+      clearTimeout(glbHideTimer);
+      glbHideTimer = setTimeout(hideGlbLoading, 150);
       glbFallback.classList.remove("visible");
     });
 
