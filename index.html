@@ -404,7 +404,7 @@
       object-fit: cover;
       object-position: center center;
       transform-origin: center center;
-      transform: translate(-1.8%, -1%) scale(1.12);
+      transform: translate(-1.5%, 0%) scale(1.12);
       display: block;
     }
 
@@ -988,6 +988,64 @@
       z-index: 1;
     }
 
+    /* 3D Model Loading Overlay */
+    .glb-loading {
+      position: absolute;
+      inset: 4.8rem 0 0 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      text-align: center;
+      padding: 2.5rem;
+      color: #e2e8f0;
+      background: rgba(9, 13, 30, 0.86);
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .glb-loading.visible {
+      display: flex;
+    }
+
+    .glb-spinner {
+      width: 4.6rem;
+      height: 4.6rem;
+      border: 0.4rem solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--accent-secondary);
+      border-right-color: var(--accent);
+      border-radius: 50%;
+      animation: glbSpin 0.85s linear infinite;
+    }
+
+    @keyframes glbSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .glb-loading-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .glb-progress-bar {
+      width: min(26rem, 75%);
+      height: 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .glb-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent));
+      transition: width 0.15s ease;
+    }
+
     .glb-fallback {
       position: absolute;
       inset: 4.8rem 0 0 0;
@@ -1539,7 +1597,7 @@
     <div class="image">
       <div class="avatar-card" id="tilt-avatar">
         <div class="avatar-inner">
-          <img src="Picture%20Home.png" alt="Fakhri Maulana" />
+          <img src="Picture%20Home.jpg" alt="Fakhri Maulana" />
         </div>
       </div>
     </div>
@@ -1666,6 +1724,14 @@
             exposure="1"
             alt="Interactive 3D CAD model preview">
           </model-viewer>
+
+          <div class="glb-loading" id="glb-loading">
+            <div class="glb-spinner" aria-hidden="true"></div>
+            <div class="glb-loading-text" id="glb-loading-text">Loading 3D model... 0%</div>
+            <div class="glb-progress-bar">
+              <div class="glb-progress-fill" id="glb-progress-fill"></div>
+            </div>
+          </div>
 
           <div class="glb-fallback" id="glb-fallback">
             <i class="fas fa-cube"></i>
@@ -2143,9 +2209,24 @@
     const modalDesc = document.getElementById("modal-project-desc");
     const modalSpecs = document.getElementById("modal-project-specs");
     const modelViewer = document.getElementById("project-model-viewer");
+    const glbLoading = document.getElementById("glb-loading");
+    const glbLoadingText = document.getElementById("glb-loading-text");
+    const glbProgressFill = document.getElementById("glb-progress-fill");
     const glbFallback = document.getElementById("glb-fallback");
     const glbFallbackMsg = document.getElementById("glb-fallback-msg");
     const resetCamBtn = document.getElementById("reset-cam-btn");
+
+    function setGlbLoadingState(isLoading, percent = 0) {
+      if (!glbLoading) return;
+      const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+      glbLoading.classList.toggle("visible", isLoading);
+      if (glbLoadingText) {
+        glbLoadingText.textContent = `Loading 3D model... ${clamped}%`;
+      }
+      if (glbProgressFill) {
+        glbProgressFill.style.width = `${clamped}%`;
+      }
+    }
 
     function getGlbPath(proj) {
       const fileName = proj.glbFile || `${proj.title}.glb`;
@@ -2169,6 +2250,7 @@
 
       const glbPath = getGlbPath(proj);
       glbFallback.classList.remove("visible");
+      setGlbLoadingState(true, 0);
       modelViewer.cameraOrbit = "auto auto auto";
       modelViewer.cameraTarget = "auto auto auto";
       modelViewer.src = glbPath;
@@ -2180,17 +2262,27 @@
     function closeProjectModal() {
       modalBackdrop.classList.remove("open");
       document.body.style.overflow = "";
+      setGlbLoadingState(false, 0);
       modelViewer.removeAttribute("src");
     }
 
+    modelViewer.addEventListener("progress", (e) => {
+      const pct = (e.detail && typeof e.detail.totalProgress === "number")
+        ? e.detail.totalProgress * 100
+        : 0;
+      setGlbLoadingState(true, pct);
+    });
+
     modelViewer.addEventListener("error", () => {
       if (!modelViewer.getAttribute("src")) return;
+      setGlbLoadingState(false, 0);
       const currentTitle = modalTitle.textContent;
       glbFallbackMsg.innerHTML = `Could not load <code>3D/${currentTitle}.glb</code>. Verify the <code>3D</code> folder and exact <code>.glb</code> filename exist in your repository and serve over HTTP/GitHub Pages.`;
       glbFallback.classList.add("visible");
     });
 
     modelViewer.addEventListener("load", () => {
+      setGlbLoadingState(false, 100);
       glbFallback.classList.remove("visible");
     });
 
